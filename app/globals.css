@@ -38,18 +38,28 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: #d4af37 #0a0705;
+  background: var(--background);
+  /* Native page scrollbar hidden — custom gold thumb overlays instead */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
-  background: var(--background);
+  overflow-x: hidden;
   color: var(--foreground);
   font-family: var(--font-outfit), "Outfit", system-ui, sans-serif;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #d4af37 #0a0705;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .font-display {
@@ -216,77 +226,35 @@ body {
   animation: ken-burns 22s ease-out forwards;
 }
 
-/* 3D glowing gold scrollbar — same on mobile + desktop */
-* {
+/* Inner scroll areas (modals): gold thumb, no dark track */
+[data-scroll],
+[data-radix-scroll-area-viewport],
+.overflow-y-auto,
+.overflow-y-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #d4af37 #120c08;
+  scrollbar-color: #d4af37 transparent;
 }
 
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-  -webkit-appearance: none;
+[data-scroll]::-webkit-scrollbar,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-y-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
 }
 
-*::-webkit-scrollbar-track {
-  background:
-    linear-gradient(
-      90deg,
-      #050403 0%,
-      #1a120c 45%,
-      #0a0705 100%
-    );
+[data-scroll]::-webkit-scrollbar-track,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-track,
+.overflow-y-auto::-webkit-scrollbar-track,
+.overflow-y-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-scroll]::-webkit-scrollbar-thumb,
+[data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb,
+.overflow-y-auto::-webkit-scrollbar-thumb,
+.overflow-y-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8c547, #d4af37 45%, #3d2317);
   border-radius: 999px;
-  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.85);
-}
-
-*::-webkit-scrollbar-thumb {
-  background:
-    linear-gradient(
-      90deg,
-      #6b4e10 0%,
-      #e8c547 22%,
-      #f0d78c 48%,
-      #d4af37 72%,
-      #3d2317 100%
-    ),
-    linear-gradient(180deg, #f0d78c 0%, #d4af37 40%, #7a5a14 100%);
-  background-blend-mode: soft-light;
-  border-radius: 999px;
-  border: 1px solid rgba(240, 215, 140, 0.45);
-  box-shadow:
-    inset 1px 0 0 rgba(255, 240, 200, 0.55),
-    inset -2px 0 3px rgba(40, 22, 8, 0.65),
-    inset 0 2px 0 rgba(255, 245, 210, 0.35),
-    inset 0 -3px 4px rgba(30, 16, 4, 0.55),
-    0 0 10px rgba(212, 175, 55, 0.55),
-    0 0 20px rgba(212, 175, 55, 0.28),
-    2px 0 6px rgba(0, 0, 0, 0.45);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background:
-    linear-gradient(
-      90deg,
-      #8a6414 0%,
-      #f3de8a 22%,
-      #fff1c2 48%,
-      #e8c547 72%,
-      #5a3820 100%
-    ),
-    linear-gradient(180deg, #fff1c2 0%, #e8c547 40%, #9a7b1a 100%);
-  background-blend-mode: soft-light;
-  border-color: rgba(255, 241, 194, 0.65);
-  box-shadow:
-    inset 1px 0 0 rgba(255, 248, 220, 0.7),
-    inset -2px 0 3px rgba(40, 22, 8, 0.55),
-    inset 0 2px 0 rgba(255, 250, 230, 0.45),
-    inset 0 -3px 4px rgba(30, 16, 4, 0.5),
-    0 0 14px rgba(232, 197, 71, 0.75),
-    0 0 28px rgba(212, 175, 55, 0.4),
-    2px 0 8px rgba(0, 0, 0, 0.5);
-}
-
-*::-webkit-scrollbar-corner {
-  background: #0a0705;
 }

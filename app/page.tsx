@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { CustomScrollbar } from "@/components/CustomScrollbar";
 import { PageLoader } from "@/components/PageLoader";
 import { MenuSection } from "@/sections/MenuSection";
 import { AboutSection } from "@/sections/AboutSection";
@@ -28,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <CustomScrollbar />
     </>
   );
 }
