@@ -157,12 +157,12 @@ Theme tokens live in `app/globals.css`.
 
 ## Deploy on Vercel
 
-Repo: [Ajaychaurasiya1/niman-desi-chicken](https://github.com/Ajaychaurasiya1/niman-desi-chicken)
+Repo: [Ajaychaurasiya1/niman-desi-kitchen](https://github.com/Ajaychaurasiya1/niman-desi-kitchen)
 
 ### One-click (recommended)
 
 1. Go to [vercel.com/new](https://vercel.com/new)
-2. Import **`Ajaychaurasiya1/niman-desi-chicken`**
+2. Import **`Ajaychaurasiya1/niman-desi-kitchen`**
 3. Framework preset: **Next.js** (auto-detected)
 4. Leave Build / Output settings as default
 5. Click **Deploy**
