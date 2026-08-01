@@ -1,36 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Niman Desi Kitchen
 
-## Getting Started
+**Flavours That Feel Like Home**
 
-First, run the development server:
+Premium desi cloud kitchen website for authentic Chicken, Mutton, and Egg Curry, cooked with Organic Cold Press Mustard Oil from Uttarakhand. Built as a conversion-focused, mobile-first ordering experience with WhatsApp integration.
+
+---
+
+## Highlights
+
+- Cinematic dark luxury UI (black, deep brown, gold)
+- Full WhatsApp ordering with pre-filled messages
+- Clickable dishes with ingredients, cooking steps, and nutrition
+- Sticky navbar + animated mobile menu
+- Gallery, reviews, delivery hours, and dual locations
+- SEO-ready: metadata, Open Graph, sitemap, robots, Restaurant JSON-LD
+- Smooth Framer Motion transitions and page loader
+
+---
+
+## Tech Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Motion | Framer Motion |
+| Icons | Lucide React |
+| UI | Radix Dialog + Shadcn-style Button |
+| Orders | WhatsApp (`wa.me`) |
+
+---
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server (Turbopack) |
+| `npm run build` | Create production build |
+| `npm start` | Run production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/                 # App Router pages, layout, SEO (sitemap, manifest)
+components/          # Reusable UI (Navbar, Hero, MenuCard, Modal, Footer…)
+sections/            # Page sections (Menu, About, Why Us, Contact…)
+lib/                 # Brand constants, dish details, WhatsApp helpers
+public/images/       # Local food photography assets
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Key files
 
-## Deploy on Vercel
+| File | Purpose |
+| --- | --- |
+| `lib/constants.ts` | Brand info, menu, locations, gallery, reviews |
+| `lib/dish-details.ts` | Ingredients, how-it's-made, nutrition per dish |
+| `lib/whatsapp.ts` | WhatsApp deep-link builder |
+| `components/DishDetailModal.tsx` | Dish detail sheet (mobile + desktop) |
+| `app/layout.tsx` | Fonts, metadata, Open Graph, JSON-LD |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Features
+
+### Menu & Ordering
+- Chicken, Mutton, Egg Curry + sides + Gulab Jamun
+- Portion pricing with WhatsApp **Add / Order** buttons
+- Floating WhatsApp button (bottom-right)
+- Pre-filled order template:
+
+```text
+Hello Niman Desi Kitchen,
+I want to order:
+Item:
+Quantity:
+Address:
+```
+
+### Dish Details
+Tap any menu or gallery dish to view:
+- Cook time & spice level
+- Ingredients
+- Step-by-step preparation
+- Nutrition estimates
+- Order sizes
+
+### Business Info
+| Detail | Value |
+| --- | --- |
+| Contact | Ravi · 8800218121 |
+| Cloud Kitchen | 10 AM to 2 AM · Dream Home 4, Sarfabad, Noida Sec 73 |
+| Niman Cart | 6 PM to 12 AM · Golf City Plot 7 Market, Noida Sec 75 |
+| Delivery | ₹10/km |
+| FSSAI | 22725925001484 |
+
+---
+
+## Customization
+
+### Update brand / contact
+Edit `lib/constants.ts` → `BRAND` object (phone, hours, locations, FSSAI, slogans).
+
+### Update menu
+Edit `MENU_ITEMS` in `lib/constants.ts`, then add matching details in `lib/dish-details.ts`.
+
+### Replace images
+Drop files into `public/images/` and point paths from `MENU_ITEMS` / `GALLERY_IMAGES`.
+
+### Change WhatsApp number
+Update `BRAND.whatsapp` (country code + number, digits only) in `lib/constants.ts`.
+
+### Site URL for SEO
+Update `metadataBase` / sitemap domain in:
+- `app/layout.tsx`
+- `app/sitemap.ts`
+- `public/robots.txt`
+- `components/JsonLd.tsx`
+
+---
+
+## Design System
+
+- **Background:** near-black with warm brown ambience
+- **Accent:** gold gradients and soft glow
+- **Surfaces:** glassmorphism cards
+- **Display font:** Cormorant Garamond
+- **Body font:** Outfit
+
+Theme tokens live in `app/globals.css`.
+
+---
+
+## SEO & Performance
+
+- Semantic sections and accessible dialogs
+- Open Graph + Twitter cards
+- `sitemap.xml`, `robots.txt`, web manifest
+- Restaurant schema (JSON-LD)
+- Next.js Image optimization (AVIF/WebP)
+- Local images for reliable Lighthouse scores
+
+---
+
+## Deployment
+
+Recommended: [Vercel](https://vercel.com)
+
+```bash
+npm run build
+npm start
+```
+
+Or connect the Git repo to Vercel for automatic previews and production deploys.
+
+---
+
+## Built By
+
+© 2026 [Velthrix Lab](https://velthrix-lab.vercel.app/), All rights reserved.
+
+Crafted for **Niman Desi Kitchen**, Noida.
