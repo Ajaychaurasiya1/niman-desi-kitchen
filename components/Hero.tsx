@@ -169,7 +169,7 @@ export function Hero() {
 
             {/* Mobile / tablet floating bowl */}
             <div className="mt-8 mb-2 flex justify-center lg:hidden">
-              <FloatingCurryBowl className="max-w-[220px] sm:max-w-[260px]" />
+              <FloatingCurryBowl className="max-w-[236px] sm:max-w-[260px]" />
             </div>
 
             <motion.div
