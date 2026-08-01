@@ -155,16 +155,35 @@ Theme tokens live in `app/globals.css`.
 
 ---
 
-## Deployment
+## Deploy on Vercel
 
-Recommended: [Vercel](https://vercel.com)
+Repo: [Ajaychaurasiya1/niman-desi-chicken](https://github.com/Ajaychaurasiya1/niman-desi-chicken)
+
+### One-click (recommended)
+
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import **`Ajaychaurasiya1/niman-desi-chicken`**
+3. Framework preset: **Next.js** (auto-detected)
+4. Leave Build / Output settings as default
+5. Click **Deploy**
+
+No environment variables are required.
+
+### After deploy
+
+- Update the live site URL in:
+  - `app/layout.tsx` (`metadataBase`)
+  - `app/sitemap.ts`
+  - `public/robots.txt`
+  - `components/JsonLd.tsx`
+- Push to `main` → Vercel auto-redeploys
+
+### Local production check
 
 ```bash
 npm run build
 npm start
 ```
-
-Or connect the Git repo to Vercel for automatic previews and production deploys.
 
 ---
 
